@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NOVA — Creative Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink:     #0e0d0b;
+      --cream:   #f5f0e8;
+      --sand:    #e8dfc8;
+      --rust:    #c4512a;
+      --gold:    #b89a5a;
+      --muted:   #8a7f70;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      mix-blend-mode: multiply;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--rust);
+      transition: width .3s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 4rem;
+      padding-top: 7rem;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 4rem;
+      animation: fadeUp .9s ease both;
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      margin-bottom: 2rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 3rem;
+    }
+
+    .cta-row { display: flex; gap: 1.2rem; align-items: center; }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      padding: .9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--rust); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color .25s;
+    }
+    .btn-ghost:hover { color: var(--rust); }
+
+    .hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: fadeIn 1.2s ease both;
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 3/4;
+      background: var(--sand);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d4a96a55 0%, #c4512a33 100%);
+    }
+
+    .hero-image-inner {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 30% 40%, #c4512a44, transparent 60%),
+        radial-gradient(ellipse at 70% 70%, #b89a5a44, transparent 60%),
+        linear-gradient(160deg, #e8dfc8, #d4c9b0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2rem; left: -2rem;
+      background: var(--rust);
+      color: var(--cream);
+      padding: 1.2rem 1.6rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.3;
+      animation: fadeUp 1.1s .3s ease both;
+    }
+
+    .stat-block {
+      position: absolute;
+      top: 3rem; right: -3rem;
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      padding: 1.4rem 2rem;
+      animation: fadeUp 1.1s .5s ease both;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .stat-label {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .3rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 1.2rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: scroll 20s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      margin-right: 3rem;
+      opacity: .85;
+    }
+
+    .marquee-dot {
+      color: var(--rust);
+      margin-right: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 8rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 5rem;
+    }
+
+    .section-label {
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.7;
+      max-width: 32ch;
+      text-align: right;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--sand);
+    }
+
+    .service-card {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--sand);
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .service-card:last-child { border-right: none; }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--rust);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: var(--sand); }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color .3s;
+    }
+    .service-card:hover .service-num { color: var(--gold); }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -.01em;
+    }
+
+    .service-text {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ── FEATURED WORK ── */
+    .work {
+      padding: 0 4rem 8rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      margin-top: 5rem;
+    }
+
+    .work-card {
+      background: var(--sand);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .work-card-inner {
+      aspect-ratio: unset;
+      height: 100%;
+      min-height: 280px;
+      background: linear-gradient(135deg, #d4c9b0, #c4b898);
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+      position: relative;
+      transition: transform .5s ease;
+    }
+
+    .work-card:hover .work-card-inner { transform: scale(1.03); }
+
+    .work-card:nth-child(1) .work-card-inner {
+      background: linear-gradient(135deg, #c4512a22, #b89a5a44),
+                  linear-gradient(#d4c9b0, #b8aa90);
+    }
+    .work-card:nth-child(2) .work-card-inner {
+      background: linear-gradient(160deg, #0e0d0b, #2a2520);
+    }
+    .work-card:nth-child(3) .work-card-inner {
+      background: linear-gradient(160deg, #b89a5a44, #c4512a22),
+                  linear-gradient(#cfc0a0, #b8aa90);
+    }
+    .work-card:nth-child(4) .work-card-inner {
+      background: linear-gradient(135deg, #c4512a, #8a3018);
+      min-height: 200px;
+    }
+
+    .work-card:nth-child(2) .work-tag,
+    .work-card:nth-child(4) .work-tag { color: rgba(245,240,232,.6); }
+    .work-card:nth-child(2) .work-title,
+    .work-card:nth-child(4) .work-title { color: var(--cream); }
+
+    .work-tag {
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: .5rem;
+    }
+
+    .work-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .work-card:nth-child(1) { grid-row: 1 / 2; }
+    .work-card:nth-child(2) { grid-row: 1 / 3; }
+    .work-card:nth-child(3) { grid-row: 2 / 3; }
+    .work-card:nth-child(4) { grid-column: 2 / 3; grid-row: 1 / 2; display: none; }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 8rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 20rem;
+      position: absolute;
+      top: -3rem; left: 50%;
+      transform: translateX(-50%);
+      opacity: .04;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .testimonial-author {
+      font-size: .82rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--sand);
+    }
+
+    .footer-copy {
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: .82rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--rust); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SCROLL REVEALS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">NOVA</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="eyebrow">Creative Studio — Est. 2018</span>
+      <h1>We craft <em>bold</em> digital experiences</h1>
+      <p class="hero-desc">NOVA is a boutique creative studio specializing in brand identity, web design, and visual storytelling for forward-thinking brands.</p>
+      <div class="cta-row">
+        <a href="#work" class="btn-primary">View Our Work</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <div class="hero-image-inner"></div>
+      </div>
+      <div class="hero-badge">
+        Crafted<br>with purpose
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">140+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Web Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Visual Storytelling</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">UI/UX Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Motion Graphics</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-dot">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Brand Identity</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Web Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Visual Storytelling</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">UI/UX Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Motion Graphics</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Creative Direction</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2>Our Core<br>Services</h2>
+      </div>
+      <p class="section-desc">Every project begins with deep listening — we learn your world before we design it.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">Brand Identity</div>
+        <p class="service-text">From strategy to visual language — we build identities that endure and distinguish. Logos, systems, guidelines, and tone of voice.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">Web Design</div>
+        <p class="service-text">Websites that are both beautiful and purposeful. Responsive, accessible, and optimized for conversion and delight.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">Creative Direction</div>
+        <p class="service-text">For campaigns, shoots, and launches — we guide the creative vision from concept to final execution across every touchpoint.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-label">Portfolio</div>
+        <h2>Featured<br>Work</h2>
+      </div>
+    </div>
+    <div class="work-grid reveal">
+      <div class="work-card">
+        <div class="work-card-inner">
+          <div>
+            <span class="work-tag">Brand Identity</span>
+            <div class="work-title">Aurore Skincare — Complete Rebrand</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-inner">
+          <div>
+            <span class="work-tag">Web Design</span>
+            <div class="work-title">Kaizen Architecture Studio</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-inner">
+          <div>
+            <span class="work-tag">Creative Direction</span>
+            <div class="work-title">Volta Spirits — Launch Campaign</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <p class="testimonial-text reveal">
+      Working with NOVA transformed how we present ourselves to the world. The depth of thought they bring to every pixel is genuinely rare.
+    </p>
+    <div class="testimonial-author reveal">— Léa Fontaine, Founder of Aurore</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-copy">© 2026 NOVA Creative Studio. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">hello@nova.studio</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
